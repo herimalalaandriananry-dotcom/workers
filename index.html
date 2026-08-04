@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkersMG — Verified Online Earning Opportunities</title>
+<meta name="description" content="WorkersMG reviews and tests microtask sites, paid surveys, freelance gigs and affiliate programs so you know what actually pays before you sign up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1B2D;
+    --ink-2:#16273D;
+    --paper:#F6F3EA;
+    --paper-2:#FFFFFF;
+    --emerald:#177A55;
+    --emerald-deep:#0F5B3F;
+    --gold:#D6A431;
+    --slate:#48515F;
+    --slate-soft:#7C8494;
+    --line:#DBD4C2;
+    --radius:2px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--slate);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    color:var(--ink);
+    font-weight:600;
+    line-height:1.08;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 18px; } }
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--emerald);
+    outline-offset:3px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; transition-duration:0.01ms !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,243,234,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    display:flex; align-items:baseline; gap:8px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:22px;
+    color:var(--ink);
+  }
+  .logo .dot{ color:var(--emerald); }
+  .logo .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px; font-weight:500; letter-spacing:0.08em;
+    color:var(--gold); background:var(--ink);
+    padding:3px 6px; border-radius:2px; text-transform:uppercase;
+  }
+  .nav-links{ display:flex; gap:36px; align-items:center; }
+  .nav-links a{
+    font-size:14.5px; font-weight:600; color:var(--slate);
+    position:relative; padding:6px 0;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:2px;
+    background:var(--emerald); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{ transform:scaleX(1); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--paper-2);
+    font-weight:700; font-size:14px;
+    padding:11px 20px; border-radius:2px;
+    border:1px solid var(--ink);
+    cursor:pointer; transition:background .2s ease, color .2s ease, transform .15s ease;
+  }
+  .btn:hover{ background:var(--emerald-deep); border-color:var(--emerald-deep); }
+  .btn:active{ transform:scale(0.98); }
+  .btn.ghost{
+    background:transparent; color:var(--ink); border:1px solid var(--ink);
+  }
+  .btn.ghost:hover{ background:var(--ink); color:var(--paper-2); }
+  .nav-cta{ display:flex; gap:12px; }
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:var(--ink);
+    color:var(--paper-2);
+    position:relative;
+    overflow:hidden;
+    padding:96px 0 0;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      radial-gradient(circle at 82% 15%, rgba(23,122,85,0.35), transparent 45%),
+      radial-gradient(circle at 15% 85%, rgba(214,164,49,0.18), transparent 40%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:64px; align-items:end;
+  }
+  @media (max-width:900px){ .hero-grid{ grid-template-columns:1fr; gap:40px; } }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.12em;
+    text-transform:uppercase; color:var(--gold);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--gold); }
+  .hero h1{
+    color:#fff; font-size:clamp(38px, 5.6vw, 68px);
+    font-weight:600; letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:normal; color:var(--emerald); }
+  .hero p.lede{
+    margin-top:22px; font-size:17px; line-height:1.65;
+    color:#C9CFDA; max-width:480px;
+  }
+  .hero-actions{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+
+  .ledger{
+    background:var(--paper-2); color:var(--ink);
+    border-radius:3px;
+    padding:28px 26px 22px;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,0.55);
+    transform:rotate(1.2deg);
+  }
+  .ledger-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px dashed var(--line); padding-bottom:14px; margin-bottom:14px;
+  }
+  .ledger-head h4{ font-size:14px; text-transform:uppercase; letter-spacing:0.06em; }
+  .ledger-head span{ font-family:'IBM Plex Mono'; font-size:11px; color:var(--slate-soft); }
+  .ledger-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 0; border-bottom:1px solid #EFEBE0;
+    font-size:14px;
+  }
+  .ledger-row:last-of-type{ border-bottom:none; }
+  .ledger-row .cat{ font-weight:700; color:var(--ink); }
+  .ledger-row .sub{ display:block; font-size:12px; color:var(--slate-soft); margin-top:2px; }
+  .ledger-row .val{ font-family:'IBM Plex Mono'; font-weight:500; color:var(--emerald-deep); white-space:nowrap; }
+  .ledger-foot{
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    font-family:'IBM Plex Mono'; font-size:11px; color:var(--slate-soft);
+    display:flex; justify-content:space-between;
+  }
+
+  .hero-stats{
+    position:relative; z-index:2;
+    display:flex; gap:0; margin-top:72px;
+    border-top:1px solid rgba(255,255,255,0.14);
+  }
+  .stat{
+    flex:1; padding:24px 0 30px;
+    border-right:1px solid rgba(255,255,255,0.14);
+  }
+  .stat:last-child{ border-right:none; }
+  .stat .num{ font-family:'Fraunces'; font-size:32px; color:#fff; font-weight:600; }
+  .stat .lbl{ font-size:12.5px; color:#9AA4B4; margin-top:4px; }
+  @media (max-width:640px){
+    .hero-stats{ flex-wrap:wrap; }
+    .stat{ flex:0 0 50%; border-right:none; border-bottom:1px solid rgba(255,255,255,0.14); }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .section{ padding:88px 0; }
+  .section.tight{ padding:64px 0; }
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:44px; gap:24px; flex-wrap:wrap;
+    border-bottom:1px solid var(--line); padding-bottom:22px;
+  }
+  .sec-head .eyebrow{ color:var(--emerald-deep); margin-bottom:10px; }
+  .sec-head h2{ font-size:clamp(26px,3.4vw,38px); }
+  .sec-head p{ max-width:420px; font-size:14.5px; color:var(--slate-soft); }
+
+  .tabs{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px; }
+  .tab{
+    font-family:'IBM Plex Mono'; font-size:12.5px; font-weight:500;
+    padding:9px 16px; border:1px solid var(--line); border-radius:20px;
+    color:var(--slate); background:var(--paper-2); cursor:pointer;
+    transition:all .18s ease;
+  }
+  .tab.active, .tab:hover{ background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  /* ---------- FEATURED ---------- */
+  .featured{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    background:var(--paper-2); border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .featured{ grid-template-columns:1fr; } }
+  .featured-media{
+    background:linear-gradient(155deg, var(--emerald) 0%, var(--emerald-deep) 60%, #0B4530 100%);
+    padding:52px 44px; color:#fff; position:relative; min-height:340px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .featured-media::after{
+    content:''; position:absolute; right:-40px; bottom:-40px; width:220px; height:220px;
+    border:1px solid rgba(255,255,255,0.18); border-radius:50%;
+  }
+  .badge{
+    display:inline-block; font-family:'IBM Plex Mono'; font-size:11px;
+    text-transform:uppercase; letter-spacing:0.08em;
+    background:rgba(255,255,255,0.14); padding:5px 10px; border-radius:20px;
+    width:fit-content;
+  }
+  .featured-media .big{ font-family:'Fraunces'; font-size:46px; margin-top:26px; }
+  .featured-media .big span{ font-size:16px; display:block; color:#CDEBDD; margin-top:6px; font-family:'Manrope'; }
+  .featured-body{ padding:52px 48px; }
+  .featured-body .eyebrow{ color:var(--gold); }
+  .featured-body h3{ font-size:28px; margin-top:6px; }
+  .featured-body p{ margin-top:16px; font-size:15px; line-height:1.7; color:var(--slate); }
+  .featured-meta{
+    display:flex; gap:18px; margin-top:26px; font-family:'IBM Plex Mono'; font-size:12px; color:var(--slate-soft);
+  }
+  .read-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:28px;
+    font-weight:700; color:var(--ink); font-size:14.5px;
+  }
+  .read-link .arrow{ transition:transform .2s ease; }
+  .read-link:hover .arrow{ transform:translateX(5px); }
+
+  /* ---------- TICKET CARDS ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; margin-top:40px; }
+  @media (max-width:900px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+
+  .ticket{
+    background:var(--paper-2); border:1px solid var(--line); border-radius:3px;
+    position:relative; transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .ticket:hover{ transform:translateY(-4px); box-shadow:0 22px 40px -28px rgba(15,27,45,0.35); }
+  .ticket-top{ padding:26px 24px 22px; }
+  .ticket-cat{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
+  .pill{
+    font-family:'IBM Plex Mono'; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em;
+    padding:4px 9px; border-radius:20px; font-weight:500;
+  }
+  .pill.microtask{ background:#E4F1EA; color:var(--emerald-deep); }
+  .pill.survey{ background:#FCEFD6; color:#8A5E11; }
+  .pill.freelance{ background:#E7EAF4; color:#2C3B7A; }
+  .pill.affiliate{ background:#F5E6EC; color:#8A2A50; }
+  .pill.safety{ background:#FBE3E1; color:#96301F; }
+  .ticket h3{ font-size:19px; line-height:1.3; }
+  .ticket p{ font-size:13.5px; color:var(--slate-soft); margin-top:10px; line-height:1.6; }
+
+  .perforation{
+    position:relative; height:1px; background:transparent;
+    border-top:1.5px dashed var(--line); margin:0 24px;
+  }
+  .perforation::before, .perforation::after{
+    content:''; position:absolute; top:-9px; width:18px; height:18px;
+    background:var(--paper); border-radius:50%;
+  }
+  .perforation::before{ left:-33px; }
+  .perforation::after{ right:-33px; }
+
+  .ticket-bottom{
+    padding:16px 24px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+    font-family:'IBM Plex Mono'; font-size:11.5px; color:var(--slate-soft);
+  }
+  .ticket-bottom .gain{ color:var(--emerald-deep); font-weight:500; }
+
+  /* ---------- METHOD ---------- */
+  .method{ background:var(--ink); color:#fff; padding:90px 0; }
+  .method .sec-head{ border-bottom-color:rgba(255,255,255,0.14); }
+  .method .sec-head p{ color:#9AA4B4; }
+  .method .eyebrow{ color:var(--gold); }
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,0.14); margin-top:8px; }
+  @media (max-width:900px){ .steps{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .steps{ grid-template-columns:1fr; } }
+  .step{ background:var(--ink); padding:36px 30px; }
+  .step .idx{ font-family:'IBM Plex Mono'; font-size:12px; color:var(--emerald); }
+  .step h4{ color:#fff; font-size:19px; margin-top:14px; }
+  .step p{ font-size:13.5px; color:#A7AFBD; margin-top:10px; line-height:1.65; }
+
+  /* ---------- NEWSLETTER ---------- */
+  .news{ padding:90px 0; }
+  .news-box{
+    background:var(--paper-2); border:1px solid var(--line);
+    padding:56px 48px; display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center;
+  }
+  @media (max-width:800px){ .news-box{ grid-template-columns:1fr; padding:40px 28px; } }
+  .news-box h2{ font-size:30px; }
+  .news-box p{ margin-top:14px; font-size:14.5px; color:var(--slate-soft); max-width:400px; }
+  .news-form{ display:flex; gap:10px; }
+  @media (max-width:480px){ .news-form{ flex-direction:column; } }
+  .news-form input{
+    flex:1; padding:14px 16px; border:1px solid var(--line); border-radius:2px;
+    font-family:'Manrope'; font-size:14px; background:var(--paper);
+  }
+  .news-form input:focus{ outline:2px solid var(--emerald); outline-offset:1px; }
+  .news-fine{ font-family:'IBM Plex Mono'; font-size:11px; color:var(--slate-soft); margin-top:12px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background:var(--ink); color:#9AA4B4; padding:64px 0 32px; }
+  .foot-grid{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;
+    padding-bottom:44px; border-bottom:1px solid rgba(255,255,255,0.12);
+  }
+  @media (max-width:800px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+  .foot-grid h5{
+    color:#fff; font-family:'IBM Plex Mono'; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.08em; margin-bottom:16px;
+  }
+  .foot-grid a{ display:block; font-size:13.5px; padding:6px 0; color:#9AA4B4; }
+  .foot-grid a:hover{ color:#fff; }
+  .foot-logo{ color:#fff; font-family:'Fraunces'; font-size:22px; font-weight:700; }
+  .foot-logo .dot{ color:var(--emerald); }
+  .foot-bottom{ display:flex; justify-content:space-between; padding-top:24px; font-size:12px; flex-wrap:wrap; gap:10px; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <nav>
+      <a href="index.html#top" class="logo">workers<span class="dot">MG</span><span class="tag">Beta</span></a>
+      <div class="nav-links">
+        <a href="#articles">Articles</a>
+        <a href="#categories">Categories</a>
+        <a href="#methode">How It Works</a>
+        <a href="#apropos">About</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#newsletter" class="btn">Get Weekly Alerts</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">The online income journal</div>
+        <h1>Opportunities that <em>pay</em>, not just promises.</h1>
+        <p class="lede">WorkersMG reviews and tests microtask sites, paid surveys and beginner freelance gigs — with real payout figures, real timelines, and the scams to avoid.</p>
+        <div class="hero-actions">
+          <a href="#articles" class="btn">Browse Articles</a>
+          <a href="#methode" class="btn ghost" style="border-color:rgba(255,255,255,0.35); color:#fff;">How We Verify</a>
+        </div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-head">
+          <h4>This week's payout sheet</h4>
+          <span>#WMG-042</span>
+        </div>
+        <div class="ledger-row">
+          <div><div class="cat">Microtasks</div><span class="sub">Clickworker, Amazon MTurk</span></div>
+          <div class="val">$3 – $8 / h</div>
+        </div>
+        <div class="ledger-row">
+          <div><div class="cat">Paid surveys</div><span class="sub">Verified panels</span></div>
+          <div class="val">$0.50 – $4 / survey</div>
+        </div>
+        <div class="ledger-row">
+          <div><div class="cat">Beginner freelance</div><span class="sub">Writing, data entry, moderation</span></div>
+          <div class="val">$5 – $15 / gig</div>
+        </div>
+        <div class="ledger-row">
+          <div><div class="cat">Affiliate marketing</div><span class="sub">On existing traffic</span></div>
+          <div class="val">Variable</div>
+        </div>
+        <div class="ledger-foot">
+          <span>Updated every Monday</span>
+          <span>Reviewed by the editors</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat"><div class="num mono">120+</div><div class="lbl">Platforms reviewed</div></div>
+      <div class="stat"><div class="num mono">15</div><div class="lbl">Opportunity categories</div></div>
+      <div class="stat"><div class="num mono">30+</div><div class="lbl">Scam reports investigated</div></div>
+      <div class="stat"><div class="num mono">1×</div><div class="lbl">New picks every week</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="categories">
+  <div class="wrap">
+    <div class="tabs">
+      <span class="tab active">All</span>
+      <span class="tab">Microtasks</span>
+      <span class="tab">Paid Surveys</span>
+      <span class="tab">Freelance</span>
+      <span class="tab">Affiliate</span>
+      <span class="tab">Safety &amp; Scams</span>
+    </div>
+
+    <div class="featured">
+      <div class="featured-media">
+        <span class="badge">Featured this month</span>
+        <div class="big">57<span>Trustpilot reviews analyzed for this month's featured platform</span></div>
+      </div>
+      <div class="featured-body">
+        <div class="eyebrow">Microtasks · Featured</div>
+        <h3>SocPublic Review: Paid-to-Click Tasks, Surfing and Referrals</h3>
+        <p>SocPublic is a long-running paid-to-click and microtask platform offering surfing, task completion, letter reading and a three-level referral program. We break down what it pays, how withdrawals work, and the account-safety issues you should know about before diving in.</p>
+        <div class="featured-meta">
+          <span>9 min read</span>
+          <span>Updated Aug 4, 2026</span>
+        </div>
+        <a href="article-socpublic.html" class="read-link">Read the article <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="articles">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Latest articles</div>
+        <h2>This week's picks</h2>
+      </div>
+      <p>Every listed opportunity is tested by the editorial team before publication. No ranking is for sale.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-cat"><span class="pill microtask">Microtasks</span></div>
+          <h3><a href="article-ipweb.html">IPWeb Review 2026: Earning Money With Microtasks</a></h3>
+          <p>Social actions, surveys, paid browsing and referrals — how IPWeb actually works and what you can realistically earn.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="ticket-bottom">
+          <span>8 min read</span>
+          <span class="gain">≈ $0.001–$0.06/task</span>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-cat"><span class="pill microtask">Microtasks</span></div>
+          <h3><a href="article-socpublic.html">SocPublic Review: Tasks, Surfing and Referral Levels</a></h3>
+          <p>A long-running paid-to-click platform with three referral tiers — what pays well, and the withdrawal issues to watch for.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="ticket-bottom">
+          <span>9 min read</span>
+          <span class="gain">≈ $0.002–$3/task</span>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-cat"><span class="pill survey">Surveys</span></div>
+          <h3>Paid Surveys: 6 Panels That Actually Pay Out</h3>
+          <p>A comparison of cash-out thresholds, payout speed and how often new surveys are available.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="ticket-bottom">
+          <span>5 min read</span>
+          <span class="gain">≈ $0.50–$4/survey</span>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-cat"><span class="pill freelance">Freelance</span></div>
+          <h3>Starting Freelance With No Experience: Writing, Data Entry, Moderation</h3>
+          <p>The entry-level gigs that don't require a portfolio, and how to land your first three orders.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="ticket-bottom">
+          <span>9 min read</span>
+          <span class="gain">≈ $5–$15/gig</span>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-cat"><span class="pill safety">Safety</span></div>
+          <h3>10 Warning Signs of a Fake "Work From Home" Offer</h3>
+          <p>Upfront fees, guaranteed fixed pay, recruiters in a hurry: a field guide to spotting the traps.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="ticket-bottom">
+          <span>6 min read</span>
+          <span class="gain">Safety guide</span>
+        </div>
+      </article>
+
+      <article class="ticket">
+        <div class="ticket-top">
+          <div class="ticket-cat"><span class="pill affiliate">Affiliate</span></div>
+          <h3>Is Affiliate Marketing Really Accessible With No Audience?</h3>
+          <p>What affiliate income actually looks like starting from zero, and the levers that make a real difference.</p>
+        </div>
+        <div class="perforation"></div>
+        <div class="ticket-bottom">
+          <span>10 min read</span>
+          <span class="gain">Variable income</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="method" id="methode">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Our method</div>
+        <h2>How we verify every opportunity</h2>
+      </div>
+      <p>No sponsored rankings. Every review follows the same protocol before publication.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="idx mono">01</div>
+        <h4>Real sign-up</h4>
+        <p>The editorial team creates a real account and completes real tasks — no test accounts, no special access.</p>
+      </div>
+      <div class="step">
+        <div class="idx mono">02</div>
+        <h4>Payout tracking</h4>
+        <p>We follow the payment through to the end: withdrawal threshold, actual delay, any hidden fees.</p>
+      </div>
+      <div class="step">
+        <div class="idx mono">03</div>
+        <h4>Review cross-checking</h4>
+        <p>We cross-reference other users' reports on payment reliability and account handling.</p>
+      </div>
+      <div class="step">
+        <div class="idx mono">04</div>
+        <h4>Ongoing updates</h4>
+        <p>Every review is revisited monthly. A platform that declines gets pulled from the rankings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="wrap">
+    <div class="news-box">
+      <div>
+        <div class="eyebrow">The essentials, every Monday</div>
+        <h2>A curated list of verified opportunities, straight to your inbox.</h2>
+        <p>No spam, no sponsored posts disguised as articles. Just what the editorial team has actually tested.</p>
+      </div>
+      <div>
+        <form class="news-form" onsubmit="event.preventDefault();">
+          <input type="email" placeholder="you@email.com" required aria-label="Email address">
+          <button type="submit" class="btn">Subscribe</button>
+        </form>
+        <div class="news-fine">Weekly send · unsubscribe anytime</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="apropos">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">workers<span class="dot">MG</span></div>
+        <p style="margin-top:16px; font-size:13.5px; line-height:1.7; max-width:280px;">WorkersMG publishes independent articles on online income opportunities: microtasks, surveys, freelance and affiliate marketing — tested before they're recommended.</p>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <a href="#">Microtasks</a>
+        <a href="#">Paid Surveys</a>
+        <a href="#">Freelance</a>
+        <a href="#">Affiliate</a>
+      </div>
+      <div>
+        <h5>The site</h5>
+        <a href="#apropos">About</a>
+        <a href="#methode">Our method</a>
+        <a href="#newsletter">Newsletter</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h5>Stay safe</h5>
+        <a href="#">Report a scam</a>
+        <a href="#">Legal notice</a>
+        <a href="#">Privacy policy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WorkersMG — Independent content, no sponsored rankings.</span>
+      <span class="mono">Built on rigor, not promises.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
